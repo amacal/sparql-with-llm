@@ -1,0 +1,6 @@
+title: "Querying Named Graphs in SPARQL: GRAPH and FROM NAMED (local-engine)"
+status: not-completed
+mentioned_by:
+  - "Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)"
+evidence:
+  - ".history/2026-12/2026-12-26-named-graphs-and-quads-n-quads-and-trig-versus-a-single-graph-formats.yml open_questions: whether the source of a triple can be queried, answered only as a pointer to SPARQL's GRAPH keyword as a future local-engine topic"

@@ -1,0 +1,1 @@
+Hand-wrote a 26-quad TriG dataset (default graph plus two named graphs) and verified with pyoxigraph 0.5.14 and rdflib 7.6.0 its per-graph quad counts, 4 document-scoped blank nodes, 23 triples after dropping graph names, a lossless TriG to N-Quads to TriG round trip, and that single-graph N-Triples output is refused by one tool and silently flattened by the other.

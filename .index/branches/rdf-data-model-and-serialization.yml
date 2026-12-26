@@ -3,6 +3,8 @@ sessions:
   - "RDF Triples: IRIs, Literals, and Blank Nodes (formats)"
   - "Literal Datatypes and Language Tags (formats)"
   - "Turtle Abbreviations Versus N-Triples: Same Graph, Two Spellings (formats)"
+  - "Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)"
 frontier:
-  - "Turtle Abbreviations Versus N-Triples: Same Graph, Two Spellings (formats)"
-explicit_future_targets: —
+  - "Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)"
+explicit_future_targets:
+  - "Querying Named Graphs in SPARQL: GRAPH and FROM NAMED (local-engine)"

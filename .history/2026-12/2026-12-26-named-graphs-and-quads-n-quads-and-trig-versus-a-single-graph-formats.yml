@@ -1,0 +1,57 @@
+date: "2026-12-26"
+title: "Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)"
+session:
+  file: formats/rdf-named-graphs/
+  status: completed
+  attempted:
+    - "Introduce RDF datasets (default graph, named graphs, graph names) and quads, hand-write a TriG dataset containing a triple repeated across named graphs, a blank node label shared across graph blocks and one value written two ways, predict its quad, blank node and flattened-triple counts, and check what TriG to N-Quads to TriG and TriG to N-Triples preserve"
+  explored:
+    - "RDF 1.1 Concepts §1.6, N-Quads §2.1, TriG §2.2 and §2.3.1, and Turtle §2.5.2 (numbers table), all fetched live from the raw W3C pages"
+    - "Recap of blank node relabelling as isomorphism (one-to-one renaming) and a warm-up Turtle graph with two [ ] and a repeated _:p line (5 triples, 3 blank nodes)"
+    - "Why a single graph cannot record which source stated a triple, and why identical triples from two sources collapse into one"
+    - "A two-source example placed in two named graphs, written as N-Quads lines, and a four-line N-Quads quad-identity check (two identical lines, one other graph, one default-graph line gives 3 quads)"
+    - "Blank node label scope across graph blocks, tested on the TriG spec's own Example 2"
+    - "What each tool does when asked to serialize a dataset as N-Triples"
+    - "Sign-off variation with \"040\"^^xsd:integer in one graph: quad and flattened-triple counts, term comparison, and preserving versus normalizing literals"
+  tried:
+    - "dataset.trig first written without a triple repeated across named graphs, without a blank node label across blocks and without a value written two ways; then revised to put Bob develops _:Garden in both named graphs; the age pair was first 40 versus 41 (different values) and then bare 40 versus \"40\"^^xsd:integer"
+    - "First N-Quads attempt for the agreeing-sources case wrote objects \"30\" and \"31\"; rewritten with \"30\" in both graphs"
+    - "During sign-off the people-graph age was changed to \"040\"^^xsd:integer, which is the file's final state"
+  corrections:
+    - "Answered whether one graph can say who claimed a triple in terms of trust and authority; restated structurally: a triple has no position for its source"
+    - "Was unsure whether two triples with the IRI ex:bob describe the same person; clarified that one IRI identifies one resource within the data"
+    - "Described the dataset as a 'union all' of its graphs; corrected: it is a set of quads, so a triple repeated within one graph is still one quad"
+    - "Predicted _:b in two graph blocks of TriG Example 2 were two different blank nodes; observed 7 quads with 2 distinct blank nodes; diagnosed as per-graph scope applied by picturing each graph loaded from its own file, while TriG §2.3.1 scopes labels to the whole document"
+    - "Predicted 6 quads in graph/people; observed 5; Alice was counted with 3 triples like Bob, though she has no type statement there"
+    - "Predicted 2 distinct blank nodes (_:Garden, _:Tentris); observed 4; the two [ ] in the default graph had been left out"
+    - "Said the bare 40 and \"40\"^^xsd:integer were equal values but different terms, collapsing depending on the engine; after Turtle §2.5.2 was quoted, restated as the same term (lexical form \"40\", datatype xsd:integer)"
+    - "Predicted pyoxigraph would write 23 deduplicated N-Triples lines; observed ValueError: The N-Triples format does not support named graphs"
+    - "Described flattening as dropping 3 triples; restated: every triple survives once and the graph membership is lost, including that 3 triples were in two graphs"
+    - "Sign-off observable answer first hedged as depending on the implementation; then committed to 26 quads and 24 triples, matching pyoxigraph"
+    - "Sign-off rationale stated that both tools dropped the graph name in a TriG to N-Quads pipeline; corrected: both kept all 26 quads with graphs, and only single-graph output loses them"
+  bugs_found:
+    - "Verification infrastructure: a sed-made copy for the sign-off variation replaced both age lines with \"040\" (the user had already edited one), giving an invalid 23; the copy was discarded and the counts rerun on the user's real file"
+  completed:
+    - "Wrote formats/rdf-named-graphs/dataset.trig: a default graph and two named graphs, 26 quads"
+    - "Ran pyoxigraph on TriG spec Example 2: 7 quads, 2 distinct blank nodes"
+    - "Counted quads per graph by hand and verified 8/5/13, 26 in total, on both tools"
+    - "Verified 4 distinct blank nodes on both tools"
+    - "Predicted and verified 23 distinct triples after dropping graph names (three collapsing pairs) on both tools"
+    - "Round-tripped TriG to N-Quads to TriG: 26 N-Quads lines, 26 quads both sides, RDFC-1.0 canonical forms equal; rdflib per-graph isomorphic"
+    - "Observed pyoxigraph refusing N-Triples output for a dataset and rdflib writing 26 lines with 3 duplicates that reparse to 23 triples"
+    - "Sign-off on the \"040\" variation: observable 26 quads / 24 triples predicted and confirmed on pyoxigraph (rdflib 23); mechanism stated as differing lexical forms; rationale compared preserving and normalizing literals"
+  not_completed:
+    - "A hand-written N-Quads mirror of dataset.trig and its dataset-isomorphism test were not done"
+    - "Flattening to Turtle was not run; only N-Triples output was tried"
+    - "A deliberately invalid input (a literal in graph position) was not tried"
+    - "A blank node as a graph name was not tried"
+    - "The two costs in the sign-off rationale (lookups by one spelling missing the other; normalized output no longer being the input dataset) were supplied by Claude after the user named one benefit of each side"
+  open_questions:
+    - "Whether the source of a triple can be queried; answered only as a pointer to SPARQL's GRAPH keyword as a future local-engine topic"
+  notes:
+    - "Primary tool: pyoxigraph 0.5.14 (PyPI release 2026-12-09) in .tmp/venv-oxi, chosen by the plan agent's live lookup for TriG/N-Quads support, RdfFormat.supports_datasets and RDFC-1.0 dataset canonicalization; silent comparison tool rdflib 7.6.0 in .tmp/venv-rdflib for its different dataset model and parse-time literal normalization; N3.js and Apache Jena RIOT were considered as container-only tie-breakers and not needed"
+    - "Tool comparison: agreed on per-graph counts, blank nodes, flattened triples and the N-Quads round trip; disagreed on N-Triples output (pyoxigraph error, rdflib 26 lines) and on the \"040\" variation (pyoxigraph 24 triples keeping \"040\", rdflib 23 after rewriting it to \"40\")"
+    - "RDF 1.1 Recommendations used as normative; RDF 1.2 Concepts is a Candidate Recommendation Draft and RDF 1.2 TriG/N-Quads are Working Drafts"
+    - "Select agent offered: Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats); Aggregates at Real Scale on a Remote Public Endpoint (remote-endpoint); DATATYPE() of Language-Tagged Literals (rdf:langString); SPARQL Update: INSERT DATA, DELETE DATA and DELETE/INSERT WHERE (local-engine); SPARQL Result Formats: One SELECT as XML, JSON, CSV and TSV (local-engine); chosen: the first"
+    - "Session started 2026-12-25 and finished 2026-12-26"
+    - "The first N-Quads §2.1 extraction stripped Example 2 because it sits inside a <script> element; the raw HTML was re-read and the example quoted verbatim"

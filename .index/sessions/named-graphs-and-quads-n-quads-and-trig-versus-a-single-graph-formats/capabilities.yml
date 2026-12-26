@@ -1,0 +1,7 @@
+- "write-trig-dataset-by-hand"
+- "write-n-quads-lines-by-hand"
+- "count-quads-per-graph-by-hand"
+- "count-document-scoped-blank-nodes"
+- "predict-triple-collapse-when-flattening-a-dataset"
+- "verify-dataset-isomorphism-with-canonicalization"
+- "compare-tool-behaviour-on-dataset-to-single-graph-output"

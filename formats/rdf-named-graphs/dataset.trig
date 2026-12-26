@@ -1,0 +1,49 @@
+@prefix ppl: <http://example.com/people/> .
+@prefix cmp: <http://example.com/company/> .
+@prefix tch: <http://example.com/tech/> .
+@prefix rel: <http://example.com/relationship/> .
+@prefix typ: <http://example.com/type/> .
+
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+{
+    ppl:Bob
+        a typ:Person ;
+        rel:name "Bob"@en ;
+        rel:active true ;
+        rel:hasSecret [] .
+
+    ppl:Alice
+        a typ:Person ;
+        rel:name "Alice"@en ;
+        rel:active false ;
+        rel:hasSecret [] .
+}
+
+<http://example.com/graph/people> {
+    ppl:Bob
+        a typ:Person ;
+        rel:aged "040"^^xsd:integer ;
+        rel:develops _:Garden .
+
+    ppl:Alice
+        rel:aged 35 ;
+        rel:develops _:Garden .
+}
+
+<http://example.com/graph/company> {
+    cmp:ID5 a typ:Company .
+    cmp:Tentris a typ:Company .
+
+    ppl:Bob
+        rel:aged "40"^^xsd:integer ;
+        rel:worksAt cmp:ID5 ;
+        rel:develops _:Garden ;
+        rel:knows tch:SQL, tch:SparQL, tch:AWS .
+
+    ppl:Alice
+        rel:worksAt cmp:Tentris ;
+        rel:develops _:Tentris ;
+        rel:knows tch:SQL, tch:Packer, tch:QEMU .
+}

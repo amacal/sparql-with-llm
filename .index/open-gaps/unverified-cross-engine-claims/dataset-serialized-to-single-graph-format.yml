@@ -1,0 +1,5 @@
+claim: "RDF 1.1 does not specify what a serializer does when asked to write an RDF dataset (named graphs present) in a single-graph format such as N-Triples; tools may refuse, or silently drop graph names and write duplicate triple lines"
+status: "observed in one sitting on a 26-quad TriG dataset: pyoxigraph 0.5.14 raised ValueError: The N-Triples format does not support named graphs (RdfFormat.N_TRIPLES.supports_datasets False); rdflib 7.6.0 wrote 26 N-Triples lines with 3 duplicate lines, reparsing to 23 triples; other tools and Turtle output not tried"
+evidence:
+  - ".history/2026-12/2026-12-26-named-graphs-and-quads-n-quads-and-trig-versus-a-single-graph-formats.yml corrections and notes (tool comparison)"
+  - "formats/rdf-named-graphs.md Observable behavior and Design rationale"

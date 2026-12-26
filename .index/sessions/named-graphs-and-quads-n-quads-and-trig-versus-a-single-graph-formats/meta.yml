@@ -1,0 +1,6 @@
+title: "Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)"
+kind: implementation
+status: demonstrated
+target: formats
+file: formats/rdf-named-graphs/
+date: "2026-12-26"

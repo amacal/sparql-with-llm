@@ -1,0 +1,4 @@
+concept: "Turtle Abbreviations Versus N-Triples: Same Graph, Two Spellings (formats)"
+due_date: "2026-12-26"
+status: failed
+result: "Opened failed 2026-12-26 from \"Named Graphs and Quads: N-Quads and TriG Versus a Single Graph (formats)\" (prerequisites): the bare-integer shorthand 40 was not recognised as \"40\"^^xsd:integer until Turtle §2.5.2 was quoted, and the two [ ] in the user's own TriG default graph were left out of a blank node count (2 predicted, 4 observed); the fresh-node rule for [ ] was applied correctly unaided in the same session's warm-up graph (3 blank nodes)."
