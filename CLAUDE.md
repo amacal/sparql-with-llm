@@ -132,7 +132,9 @@ hardcoded technology").
   (`https://www.w3.org/TR/sparql11-query/`), quoted verbatim from what was
   actually fetched that moment — the raw page itself (e.g. `curl` with tags
   stripped, cutting out just the needed section between its own `id="..."`
-  anchor and the next one, with table rows and cells kept apart), never a
+  anchor and the next one, with table rows and cells kept apart and the
+  bodies of `<script>`/`<pre>` example blocks kept verbatim rather than
+  discarded as markup), never a
   fetch tool that hands back a model's summary of the page instead of its
   text — never reworded or invented from memory —
   listing only the exact grammar/semantics the current step needs, never
